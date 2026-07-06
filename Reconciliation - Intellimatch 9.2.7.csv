@@ -1,0 +1,243 @@
+Questions,Answers,
+What is reconciliation?,"Reconciliation is the process by which an organization verifies that an account is in balance for a
+specified period of time. For example, the process to verify that the closing balance, plus outstanding
+items from both sides of the accounts, equals trial balances",
+What is matching?,"Matching is the process by which one or more items are paired with one or more corresponding items.
+Items should be matched before an account is reconciled, although this is not required. Matching items
+can be the first step toward reconciling accounts.",
+Types of matching,"? Global matching
+? Multiple pass matching
+? Tolerance matching
+? Non-zero-digit matching",
+What is tolerance matching ?,"Tolerance matching is a matching option. In regular matching, items must meet the matching criteria
+exactly for items to be placed in a match group. In tolerance matching, items only need to be within preset
+date ranges, amount ranges, both date and amount ranges, or other numeric ranges, and meet other
+matching criteria for those items to be placed in a match group.","With tolerance matching, the intelliMATCH module automatically matches items that fall within
+pre-set limits when the system cannot make an exact match"
+Types of match pass,"? Single Item - matches an item to itself. The match pass contains the same item for both sides of the
+account balance pool. This enables the creation of single-item match groups. This is useful when you
+send a confirmation transaction to a counter party and do not receive a confirmation in return. Reconciliation Desktop Help 369
+? One to One - matches one item to one other item. The match pass contains match criteria to identify
+the way the system should group items from one side of the account balance pool with items from the
+other side of the account balance pool to create match groups. One-to-one matching is the most
+common type of automatic matching.
+? One to Many - matches one item to many items. The match pass contains group criteria for the
+“many” side, but not for the “one” side. All match groups must contain at least two items; however,
+there are no other restrictions on the number and type of items included in an aggregate match group.
+? Many to Many - matches many items to many items. The match pass contains one set of group criteria
+for the first “many” side and another set of criteria for the second “many” side. All match groups must
+contain at least two items; however, there are no other restrictions on the number and type of items
+included in an aggregate match group.",
+What is global match pass ?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ,"When you define a match pass at the company level, instead of at the account balance pool level, the pass
+is a global match pass. You can apply a global match pass to any account balance pool in the company
+within which the global pass is defined",
+Difference between Reconciliation and matching,"Reconciliation matches items in your organization’s database on the basis of user-defined matching
+criteria. Users also supply other information Reconciliation needs, such as account information",
+What are the modules of reconciliation ?,3 modules,
+,IntelliMATCH - The main module which is used to match items and perform research and resolution,
+,"Recollector - The data collection module which is used to gather, format, and manage data in the Reconciliation Database.",
+,Admin - The administrative module which is used to manage user security and control the job schedule.,
+What is recollector ?,"Recollector is the data collection module of Reconciliation that runs on an IBM PC (or compatible) with
+Microsoft Windows. Recollector accesses your local and remote files to import data for use with the
+IntelliMATCH module.","For Recollector to import data, the import file must be in a flat ASCII, fixed-column-width, spacedelimited
+text format"
+Uses of recollector,"? Export data from the Reconciliation database, for use with other automated systems.
+? Deport data from the Reconciliation database.
+? Purge data from the Reconciliation database.
+? View the history of data entering and leaving the system.
+? Activate deferred items",
+Recollector imports data from which sources ?,"? Files stored on a local area network (LAN), a wide area network (WAN), or an individual PC.
+? Files stored on a remote computer.
+? Information typed into a batch file.",
+What types of files are imported by Recollector ?,,
+What is deporting the data ?,"you may find you accidentally imported data from the wrong source file or you imported the
+same data more than once. Under these conditions, you probably want to remove (or deport) this data from
+the Reconciliation database.","You cannot deport a matched item or an item that has already been exported. Any item with an
+attached flag containing the text ‘ndp’ (non-deportable) or ‘mt’ (matched) cannot be deported."
+Types of Reformatter,1) Line Feed reformatter   2) Wide file reformatter,
+Line Feed Reformatter,"input files that other systems send to Reconciliation do not have carriage returns. The
+information in these files is in a continuous, one-line stream, rather than in multiple lines each containing
+separate records.
+The Line Feed reformatter parses incoming data into separate records, with each record on a new line. The
+reformatter inserts a linefeed character every 1,000 characters in the file. A parameter allows you to
+override this 1,000 character default by typing a different number.",
+Wide file reformatter,"The linefeed reformatter has only one parameter, which applies to the entire file. Wide file allows
+multiple parameters so that parsing can vary within the file, and with each new row Wide file restarts at
+its first parameter",
+What is bulk import ? How it is differ from Normal import?,,
+Use of Admin module,"? Assign user login IDs and passwords.
+? Develop user groups.
+? Control user access privileges. Desktop Help 41
+? Monitor and manipulate schedules for intelliMATCH, Recollector, and Admin jobs.
+? Assign job priorities.
+? Reschedule, suspend, and delete jobs.
+? Monitor and control usage of intelliMATCH, Recollector, and Admin.
+? Define calendars and accounting periods.
+? Set system preferences and configurations.","Admin is part of the Reconciliation application, but it is a completely separate module. You access it
+independently, and it has its own levels of security"
+What is company ?,"Companies represent overall reconciling organizations. They are the top-most reporting unit in
+Reconciliation, and are composed of a collection of account balance pools.","In addition to account balance pools, companies also contain the following element:
+: accounts, classes, departments, custom field names, addresses, purge options, match passes, reports, and purge options."
+What is purging ?,"When you purge items, you move them from the Item table into the Item-history table. This is logged in
+the InOutHistory table.","Your system resources are not endless. If you continually add items but never remove them, your Item
+table will inevitably get too full and unmanageable. This results in diminished system performance
+whenever the system needs an item, it has to sort through all the other items in the table. The more items
+you have, the longer it takes to search through them.
+Recollector offers a purge command that removes items from the Item table. When you purge items
+through Recollector, the system gathers all the items eligible for purging and removes them from the Item
+table. The Context Manager automates this process by defining when items are eligible for purging.
+Purging removes all resolved items: matched items (including auto-matched and write-off items), items in
+balanced match groups, issue-stop items, issue-cancel items, and issue-void items"
+At which level purge setting are done?,"You can define purge settings at the company, account balance pool, and class levels.",
+On which purging is based?,"Reconciliation determines whether to purge an item based on today’s date, the resolution date associated
+with the item, and the days retained associated with the item. The system determines the number of days
+elapsed between the resolution date and today’s date. If that number is equal to or greater than the days
+retained, the item is eligible for purging.",
+What is revaluing?,"To reconcile or report on an account balance pool, all the data in the account balance pool must be in the
+same currency. Translating the items in an account balance pool into the same currency is called revaluing
+the items. The currency you revalue to can be the company-level currency or the account balance poollevel
+Currency.",You can revalue items during import or at any time after import.
+What is From currency and a To currency ?,"The From currency of an item is the
+currency defined in the item’s currency field. The item can be revalued to any other defined currency, but
+typically the To currency is the currency defined at the account balance pool or company level.",
+What is deferred item processing ?,"Deferred item processing allows you to import a file containing items with different posted/issue or
+avail/paid dates. You can set aside (i.e., defer) the items you are not ready to deal with, and then activate
+these items when their posted/issue or avail/paid dates are appropriate for processing in the intelliMATCH
+Module.",
+"Is that Deferred item processing
+applies to cash or security items or both ?",Cash only,
+What are accounts?,"Accounts are groups of items and balances that require reconciliation. In the intelliMATCH module, you
+group accounts within account balance pools .",
+Types of account,"Mainly 3 types, 1) We side  2) They side  3) Internal or suspense account",
+What is account balance pool?,"Account balance pools are collections of one or more accounts whose transactions represent opposite sides
+on a reconciling relationship. Reconciliation matches items and reconciles the accounts in an account
+balance pool. Generic information about a group of accounts, including the applicable currency, purge
+options, and matching criteria, resides in the account balance pool.",The system purges if: Today’s Date – the Resolution Date > the Days Retained
+What are classes ?,"Classes identify the transaction types for items. They can be subsets of many different kinds of data, such
+as subsets of accounts, departments, or companies.",
+Types of class,"? Check classes
+intelliMATCH only allows issue and paid items in check classes.
+? Non-check classes
+intelliMATCH only allows debits and credits in non-check classes with cash items. intelliMATCH
+only allows buy, sell, long, and short items in non-check classes with securities items.
+All securities transactions belong in a non-check class.
+? Write-off classes
+intelliMATCH assigns each item generated by the system to the write-off class.",
+How many write-off class for each company?,Only one,
+What is department?,"Departments are user-defined entities. You can use department information to further qualify items within
+the intelliMATCH module.",
+Is that creating Department is optional or compulsory?,"Creating departments is optional; if your organization does not want to use this information, you do not
+need to define it. However, if your organization wants to use departments as groups in matching or for
+departmental routing for reporting, expensing, or another reason, you should define departments.",
+Types of balances,"Reconciliation has four types of balances:
+? Balances, imported or manually entered.
+? System balances, dynamically calculated by Reconciliation.
+? Equivalent balances, determined by Reconciliation based on balances and equivalent currency
+information.
+? User-defined balances, specified in a user amount or user number field, imported or manually entered.","Balances, system balances, and equivalent balances apply to reconciling monetary amounts. User defined
+balance values can also be used to reconcile data. The system allows you to choose which balance
+you want to use when reconciling the account balance pool."
+What are balances ?,"In Reconciliation, a balance is the balance from the system that processed the data, such as a G/L balance
+or a bank system balance. You provide balances to the system when you enter or import items. You can
+manually enter balances. Or you can import the balance information automatically, using Recollector,
+from a file with or without items, or from a batch file.",
+What is dynamic balance?,System balance is the dynamic balance.,
+System balances,"A system balance is a balance Reconciliation dynamically calculates as a running tally of cash items
+processed through an account. Each day there are items, there is a new system balance because today's
+system balance is equal to yesterday's system balance plus the net total of all items posted to the account
+Today","Reconciliation can only calculate system balances for cash accounts when you are using dynamic
+Balances."
+Equivalent balances,"An equivalent balance is the result of importing equivalency information or running a re-valuing job in
+Recollector. The system can determine the value in Eq Balance by converting the actual balance from the
+Currency value into the Eq Currency value using the exchange rate for this paid of currencies for the date
+specified in Eq Date",
+User defined balance,"A user-defined balance is a non-monetary amount the system uses for reconciling.
+Example: A user-defined balance can be the number of shares in a security account.",
+How we add balance ?,"Reconciliation accepts new balance information into the Account Balance table (for cash balances) or into
+the Security Balance table (for securities balances) in three ways:
+? Automated import enables you to bring balances into the intelliMATCH module from another
+automated source, such as automated general ledger system. You use Recollector to perform
+automated import.
+? Batched entry allows you to enter a group of similar balances with minimal manual effort. When you
+enter a batch of balances, the system automatically copies repetitious data from the previous balance
+entered, eliminating the need to retype the same data each time you add a new balance. You use
+Recollector to perform batched entry.
+? Manual entry enables you to add individual balances to the Account Balance or Security Balance table
+while you are working in the intelliMATCH module.",
+What is balance verification ?,"If you set up a cash account to include dynamic system balances, Reconciliation can compare the system
+balance to the account balance to determine if the account contains all items that affected the balance. This
+automated process is called balance verification.","Balance verification simply provides you with another tool to make sure the account is reconciled
+Correctly."
+What is balance verification logs ?,"Reconciliation can produce a report during balance verification called the Balance Verification Log. The
+Balance Verification Log is optionally produced when the system performs balance verification. This
+report is a text file, not a Crystal report; therefore, you cannot customize it.",
+Purge balances,Purging balances completely removes balance information from Reconciliation. There is no history for balances,
+What is accounting periods ?,"An accounting period is a collection of one or more time periods or events you can assign to account
+balance pools. An accounting period is a user-defined date range that is named with a period name. You
+can assign an accounting period to items and balances entering these pools, explicitly or implicitly. Then
+you can run reconciliation and other reports for an accounting period.","Accounting periods allow users to report on and reconcile for specific group of time ranges. They
+are especially useful for check reconciliation"
+,,
+,,
+How does the security gets loaded into IntelliMATCH ?,,
+What are write-offs ?,"A system write-off item (debit, credit, issue, or paid) to put the account in balance. This item resides
+in the account, outside the match group. However, a match ID is assigned to each system write-off for
+reference purposes.
+Example: A $1.00 credit and a $1.01 debit are matched during an amount tolerance match pass. To
+accommodate the $.01 amount difference between the two items, the system creates an auto-generated
+$.01 credit for the match group and a $.01 debit write-off outside of the match group, but within the
+account to offset the auto-generated credit.",
+What is SWIFT MT 535 ?,MT 535 Statement of Holdings,"This message is sent by an account servicer to an account owner or designated agent. This message reports
+the quantity and identification of securities and other holdings which the account servicer holds for the
+account owner for a specified period of time. This message can be used to as a response to a request for
+statement/status."
+What is SWIFT MT 536 ?,MT 536 Statement of Transactions,"This message is sent by an account servicer to an account owner or a designated agent. This message
+provides details of increases and decreases of holdings which occurred during a specified period for all or
+selected securities in the specified safekeeping account or sub-safekeeping account. This message can be
+used to as a response to a request for statement/status."
+,"When an import job is run, Recollector checks if the import format requires any reformatters.
+If it does, Recollector runs the first reformatter and creates a file with the extension rf0. If there is a
+second reformatter, Recollector runs the second reformatter against the data in *.rf0 and creates a file
+with the extension rf1.",
+What are look up tables?,"A look-up table is a list of user-defined values Recollector substitutes for values in the import/export file.
+Use a look-up table when a field’s value in the import/export file does not correspond to the value defined in Reconciliation.
+You can create a look-up table for any field you define. A look-up table can contain multiple values for
+the same field.",
+Types of look up tables,1)Absolute look up                 2)Reference look up table,"? Absolute
+Absolute look-up tables contain text-to-text substitution. They do not depend on previously-defined
+data for definition. It's also possible to import null values into numeric fields by specifying null for the
+imported field value.
+? Reference
+Reference look-up tables are mapped using the system's internal ID rather than the actual text value of
+the field. Therefore, they depend on previously-defined data. When the Reconciliation internal ID
+changes, the Reference look-up tables changes too."
+What are multi-tired look ups ?,"Multi-tier look-up options tell Recollector how to find and assign the correct security name to a securities
+item or balance during import","During an import, Recollector first attempts to find a security based on the security name. If this fails and
+you enabled multi-tier look-up options, Recollector proceeds with a multi-tier look-up. The system starts
+by comparing the first item (user ID) field and the first look-up (external ID) field; if no match is made,
+the system continues comparing the item field to subsequent look-up fields, in the specified order, until a
+match is found. If Recollector finds no match during the multi-tier look-up process, the system
+dynamically creates a new record for the security in the Security Master File if Create Security if Security
+does not exist was selected on the Import Format Options window. Otherwise, the system rejects the item."
+What is duplicate check ?,"You can run a duplicate check to search for duplicate items. You can also define rules upon which to run
+the duplicate check. Through duplicate checking and depending upon type of item,the item state will change for either the
+New item or the old item.",
+What are groups ?,Groups are collections of data -- items or balances -- that one or more users work with on a regular basis.,
+Types of groups,1)Account groups  2)Account balance pool groups 3)Common groups 4)Private groups 5)Session groups,
+What is view ?,"When you access a group of items or balances, the system displays a grid containing information about the
+items or balances. The display of information about items or balances in a group is called a view.",You cannot define a view until you create one or more companies and open a company.
+Types of view,"? Common views are accessible to all users.
+? Private views are accessible only to the user who created the view.",
+What is batch file ?,"A batch file is a list of items you manually type into Recollector. Use batch files when you have a small
+number of items to enter. A batch file can contain data for only one company at a time",
+What is dial-up scripts ?,"A dial-up script contains user-defined specifications that automate the steps involved in connecting to a
+remote computer and performing specified tasks.","You can use dial-up scripts to:
+? Dial a remote computer
+? Execute commands on a remote computer
+? Download data from a remote computer to a file on your PC
+? Upload data from a file on your PC to a remote computer
+? Terminate the connection with a remote computer"
+,,
+,,
+,,
+,,
